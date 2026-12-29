@@ -1,0 +1,17 @@
+[project]
+name = "raf-complexity-extension"
+version = "0.1.0"
+description = "Example cyclomatic complexity analysis for the Ragnar Analysis Framework"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = ["ragnar-analysis-framework>=0.1.0"]
+
+[project.entry-points."raf.analysis"]
+cyclomatic-complexity = "raf_complexity_extension:run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/raf_complexity_extension"]

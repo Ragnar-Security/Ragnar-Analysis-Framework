@@ -1,0 +1,22 @@
+# Glossary
+
+- **IL**: Binary Ninja's intermediate language, at three levels: LLIL (low), MLIL (medium) and HLIL (high).
+- **IL adapter**: executes IL instructions against a state.
+- **Domain**: the rules for one kind of value (concrete, tainted, symbolic, concolic).
+- **State**: registers, memory, call stack and position, plus per-state plugins.
+- **Engine**: runs an adapter until it returns, halts or hits a limit.
+- **StepResult**: an adapter's signal to the engine: branch, call or return.
+- **Procedure summary**: a model of a library function, used instead of entering it.
+- **SimProcedure**: a class-based procedure summary, used in symbolic execution.
+- **Path condition**: the constraints on a symbolic path.
+- **Fork**: splitting a state at a branch that could go either way.
+- **Stash**: a named list of states in a simulation manager.
+- **Concolic**: concrete execution with a symbolic shadow used to find new inputs.
+- **Replay**: running one supplied input through the strict LLIL model.
+- **Source**: a register or variable labeled as tainted at entry.
+- **Sink**: a call that the taint analysis watches.
+- **Feature record**: per-function counts and opcode histograms.
+- **Embedding**: a vector computed from a feature record.
+- **Index**: saved embeddings with a header describing their vector space.
+- **Manifest**: that description; vectors are comparable only if it matches.
+- **Headless**: running without the Binary Ninja UI.

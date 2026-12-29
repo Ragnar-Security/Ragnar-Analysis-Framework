@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.img binary
+*.exe binary
+*.png binary
+*.gz binary
+tests/fixtures/elf-*/** binary
+tests/fixtures/hello binary
+tests/fixtures/branchy binary

@@ -1,0 +1,77 @@
+[project]
+name = "ragnar-analysis-framework"
+version = "0.1.0"
+description = "Program-analysis framework for Binary Ninja: concrete emulation, taint, symbolic execution, and ML on extracted features."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10,<3.11"
+authors = [{ name = "WittsEnd2" }]
+keywords = [
+    "binary-ninja",
+    "reverse-engineering",
+    "binary-analysis",
+    "emulation",
+    "taint-analysis",
+    "symbolic-execution",
+    "firmware",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Security",
+    "Topic :: Software Development :: Disassemblers",
+]
+# `binaryninja` is intentionally NOT in dependencies — it ships with Binary Ninja
+# and is wired into the venv via `install_api.py` (see README setup section).
+dependencies = [
+    "numpy",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ragnar-Security/Ragnar-Analysis-Framework"
+Documentation = "https://github.com/Ragnar-Security/Ragnar-Analysis-Framework/tree/main/docs"
+Issues = "https://github.com/Ragnar-Security/Ragnar-Analysis-Framework/issues"
+Changelog = "https://github.com/Ragnar-Security/Ragnar-Analysis-Framework/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+ml = [
+    "torch",
+    "scikit-learn",
+    "pyarrow",
+]
+symbex = [
+    "z3-solver",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragnar_analysis_framework"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+# The repo root *is* a BN plugin (top-level `__init__.py` imports `binaryninja`).
+# Constrain test collection to `tests/` and stop conftest discovery from
+# climbing past `tests/` so pytest doesn't try to import the plugin entry
+# point during unit-test runs.
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--confcutdir=tests"]

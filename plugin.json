@@ -1,0 +1,33 @@
+{
+    "pluginmetadataversion": 2,
+    "name": "Ragnar Analysis Framework",
+    "type": [
+        "ui",
+        "helper"
+    ],
+    "api": [
+        "python3"
+    ],
+    "description": "Program-analysis framework for Binary Ninja: concrete emulation, taint, symbolic execution, and ML on extracted features.",
+    "longdescription": "Library-first program analysis on Binary Ninja: concrete emulation, taint, experimental symbolic/concolic exploration and ML feature extraction. Headless and UI replay use the same explicit input assignment and distinguish a confirmed modeled witness from incomplete coverage. IL and ABI support vary by analysis.",
+    "license": {
+        "name": "Apache-2.0",
+        "text": "Copyright 2021-2026 Ragnar Security\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n"
+    },
+    "platforms": [
+        "Darwin",
+        "Linux",
+        "Windows"
+    ],
+    "installinstructions": {
+        "Darwin": "Clone the repository and follow docs/setup.md: run `uv sync --group dev`, add the Binary Ninja API to the environment, then link the repository root into the plugins folder with `ln -s \"$PWD\" \"$HOME/Library/Application Support/Binary Ninja/plugins/RagnarAnalysisFramework\"`.",
+        "Linux": "Clone the repository and follow docs/setup.md: run `uv sync --group dev`, add the Binary Ninja API to the environment, then link the repository root into the plugins folder with `ln -s \"$PWD\" ~/.binaryninja/plugins/RagnarAnalysisFramework`.",
+        "Windows": "Clone the repository and follow docs/setup.md: run `uv sync --group dev`, add the Binary Ninja API to the environment, then link the repository root into the plugins folder with `mklink /J \"%APPDATA%\\Binary Ninja\\plugins\\RagnarAnalysisFramework\" \"%CD%\"` in Command Prompt."
+    },
+    "dependencies": {
+        "pip": []
+    },
+    "version": "0.1.0",
+    "author": "WittsEnd2",
+    "minimumbinaryninjaversion": 5000
+}
